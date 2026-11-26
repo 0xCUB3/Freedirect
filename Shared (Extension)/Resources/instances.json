@@ -1,14 +1,15 @@
 {
   "anonymousOverflow": {
     "clearnet": [
-      "https://code.whatever.social",
-      "https://ao.vern.cc",
-      "https://overflow.smnz.de",
-      "https://overflow.lunar.icu",
       "https://overflow.adminforge.de",
-      "https://overflow.floppa.cloud",
       "https://overflow.hostux.net",
       "https://overflow.projectsegfau.lt",
+      "https://o.sudovanilla.org",
+      "https://exchange.seitan-ayoub.lol",
+      "https://code.whatever.social",
+      "https://overflow.smnz.de",
+      "https://overflow.lunar.icu",
+      "https://overflow.floppa.cloud",
       "https://code.xbdm.fun",
       "https://overflow.fascinated.cc",
       "https://ao.bloat.cat",
@@ -18,9 +19,7 @@
       "https://overflow.freedit.eu",
       "https://ao.rootdo.com",
       "https://anonoverflow.moonshadow.dev",
-      "https://o.sudovanilla.org",
       "https://anonymousoverflow.privacyfucking.rocks",
-      "https://exchange.seitan-ayoub.lol",
       "https://overflow.r4fo.com",
       "https://overflow.ducks.party",
       "https://ao.ngn.tf",
@@ -33,7 +32,8 @@
       "https://anonflow.aketawi.space",
       "https://ao.bunk.lol",
       "https://o.iii.st",
-      "https://overflow.canine.tools"
+      "https://overflow.canine.tools",
+      "https://a.opnxng.com"
     ]
   },
   "biblioReads": {
@@ -53,28 +53,26 @@
       "https://reads.nezumi.party",
       "https://br.bloat.cat",
       "https://biblioreads.canine.tools",
-      "https://biblioreads.franklyflawless.org"
+      "https://biblioreads.franklyflawless.org",
+      "https://biblioreads.utilibre.org"
     ]
   },
   "binternet": {
     "clearnet": [
-      "https://binternet.revvy.de",
-      "https://binternet.darkness.services",
+      "https://curate.liv.town",
+      "https://binternet.nadeko.net",
       "https://bn.bloat.cat",
       "https://bn.opnxng.com",
       "https://binternet.ducks.party",
       "https://binternet.4o1x5.dev",
-      "https://binternet.privacyredirect.com",
-      "https://binternet.lunar.icu",
       "https://binternet.canine.tools",
-      "https://bn.kuuro.net",
-      "https://binternet.privadency.com"
+      "https://binternet.privadency.com",
+      "https://binternet.utilibre.org"
     ]
   },
   "breezeWiki": {
     "clearnet": [
       "https://breezewiki.com",
-      "https://antifandom.com",
       "https://breezewiki.pussthecat.org",
       "https://breeze.mint.lgbt",
       "https://z.opnxng.com",
@@ -90,20 +88,12 @@
   },
   "dumb": {
     "clearnet": [
-      "https://dm.vern.cc",
-      "https://sing.whatever.social",
-      "https://dumb.lunar.icu",
-      "https://dumb.privacydev.net",
-      "https://dumb.ducks.party",
-      "https://dumb.privacyfucking.rocks",
-      "https://dumb.hyperreal.coffee",
       "https://dumb.bloat.cat",
       "https://dumb.jeikobu.net",
       "https://dumb.canine.tools",
-      "https://lyr.dc09.ru",
-      "https://db.kuuro.net",
       "https://genius.fsky.io",
-      "https://dumb.artemislena.eu"
+      "https://dumb.artemislena.eu",
+      "https://dumb.ducks.party"
     ]
   },
   "gothub": {
@@ -132,6 +122,11 @@
       "https://hyperpipe.darkness.services"
     ]
   },
+  "imginn": {
+    "clearnet": [
+      "https://imginn.com"
+    ]
+  },
   "invidious": {
     "clearnet": [
       "https://inv.thepixora.com",
@@ -139,14 +134,8 @@
       "https://invidious.tiekoetter.com",
       "https://inv.nadeko.net",
       "https://invidious.nerdvpn.de",
-      "https://invidious.f5.si",
       "https://inv-ygg.nadeko.net",
       "https://inv.nadeko.ygg"
-    ]
-  },
-  "imginn": {
-    "clearnet": [
-      "https://imginn.com"
     ]
   },
   "jitsi": {
@@ -160,41 +149,42 @@
       "https://kittygr.am",
       "https://kittygram.irelephant.net",
       "https://kittygram.kareem.one",
-      "https://kg.meowing.de",
+      "https://kittygram.nadeko.net",
+      "https://gram.utilibre.org",
       "https://kittygram.nexussfan.cz",
-      "https://kg.lus.lu"
+      "https://kg.lus.lu",
+      "https://kg.meowing.de",
+      "https://kittygram.pussthecat.org"
     ]
   },
   "koub": {
     "clearnet": [
-      "https://koub.bloat.cat",
-      "https://koub2.bloat.cat"
+      "https://koub.bloat.cat"
     ]
   },
   "libremdb": {
     "clearnet": [
-      "https://libremdb.iket.me",
+      "https://lmdb.hostux.net",
+      "https://d.opnxng.com",
+      "https://libremdb.r4fo.com",
+      "https://libremdb.darkness.services",
+      "https://libremdb.canine.tools",
       "https://libremdb.pussthecat.org",
       "https://ld.vern.cc",
       "https://binge.whatever.social",
       "https://libremdb.lunar.icu",
       "https://libremdb.jeikobu.net",
-      "https://lmdb.hostux.net",
       "https://binge.whateveritworks.org",
       "https://libremdb.nerdyfam.tech",
       "https://libremdb.tux.pizza",
       "https://libremdb.frontendfriendly.xyz",
-      "https://d.opnxng.com",
-      "https://libremdb.r4fo.com",
       "https://libremdb.privacydev.net",
       "https://libremdb.ducks.party",
       "https://lmdb.ngn.tf",
       "https://lmdb.bloat.cat",
-      "https://libremdb.darkness.services",
       "https://libremdb.hyperreal.coffee",
       "https://ld.ca.zorby.top",
       "https://imdb.nerdvpn.de",
-      "https://libremdb.canine.tools",
       "https://libremdb-fly.fly.dev"
     ]
   },
@@ -206,15 +196,13 @@
   },
   "nitter": {
     "clearnet": [
-      "https://xcancel.com",
-      "https://nitter.poast.org",
-      "https://nitter.privacyredirect.com",
-      "https://lightbrd.com",
-      "https://nitter.space",
+      "https://nitter.net",
       "https://nitter.tiekoetter.com",
+      "https://nitter.kareem.one",
+      "https://xcancel.com",
+      "https://nitter.privacyredirect.com",
       "https://nuku.trabun.org",
-      "https://nitter.catsarch.com",
-      "https://nitter.kareem.one"
+      "https://nitter.catsarch.com"
     ]
   },
   "osm": {
@@ -224,28 +212,9 @@
   },
   "piped": {
     "clearnet": [
-      "https://piped.video",
-      "https://cf.piped.video",
-      "https://vc.piped.video",
-      "https://re.piped.video",
-      "https://fl.piped.video",
-      "https://do.piped.video",
-      "https://nf.piped.video",
-      "https://az.piped.video",
-      "https://piped.private.coffee",
-      "https://piped.yt",
-      "https://piped.drgns.space",
-      "https://piped.owo.si",
+      "https://adminforge.de",
       "https://piped.ducks.party",
-      "https://piped.codespace.cz",
-      "https://piped.reallyaweso.me",
-      "https://piped.darkness.services",
-      "https://piped.orangenet.cc",
-      "https://piped.leptons.xyz",
-      "https://piped.nosebs.ru",
-      "https://piped.privacy.com.de",
-      "https://piped.adminforge.de",
-      "https://adminforge.de"
+      "https://piped.private.coffee"
     ]
   },
   "pixivFe": {
@@ -260,26 +229,29 @@
   },
   "privateBin": {
     "clearnet": [
-      "https://paste.skynetcloud.site",
-      "https://encryp.ch",
-      "https://privatebin.net",
-      "https://paste.helkor.eu",
-      "https://paste.encrypt.co.il",
-      "https://privatebin.wildberries.ru",
-      "https://0.jaegers.net",
-      "https://paste.plus",
-      "https://paste.tuxcloud.net",
-      "https://privatebin.unige.ch",
-      "https://zbin.io",
-      "https://paste.cracktek.eu",
       "https://anonpaste.org",
-      "https://paste.tildeverse.org",
+      "https://zbin.io",
+      "https://privatebin.unige.ch",
+      "https://paste.skynetcloud.site",
+      "https://privatebin.wildberries.ru",
+      "https://paste.plus",
+      "https://secure.4it.com.au",
+      "https://privatebin.lol",
+      "https://paste.utilibre.org",
       "https://paste.coalserver.de",
-      "https://enjoys.rocks",
-      "https://paste.nerdvpn.de",
-      "https://secrets.l25.cloud",
       "https://bonus01.hwb0307.com",
-      "https://lukisko.eu"
+      "https://paste.helkor.eu",
+      "https://0bin.ch",
+      "https://paste.webevolutions.ch",
+      "https://p.bittenbyt.es",
+      "https://paste.tuxcloud.net",
+      "https://privatebin.net",
+      "https://privatebin.qualityaustria.com",
+      "https://paste.ononoki.org",
+      "https://privatebin.cc",
+      "https://enjoys.rocks",
+      "https://paste.encrypt.co.il",
+      "https://paste.probablyvpn.com"
     ]
   },
   "priviblur": {
@@ -297,18 +269,19 @@
   },
   "proxiTok": {
     "clearnet": [
-      "https://proxitok.pabloferreiro.es",
-      "https://tt.opnxng.com",
       "https://tok.habedieeh.re",
+      "https://tok.adminforge.de",
+      "https://cringe.seitan-ayoub.lol",
+      "https://proxitok.r4fo.com",
+      "https://proxitok.pussthecat.org",
       "https://proxitok.privacydev.net",
       "https://tok.artemislena.eu",
       "https://cringe.whatever.social",
       "https://proxitok.lunar.icu",
-      "https://cringe.seitan-ayoub.lol",
-      "https://proxitok.r4fo.com",
-      "https://proxitok.belloworld.it",
-      "https://proxitok.smnz.de",
-      "https://proxitok.esmailelbob.xyz"
+      "https://proxitok.privacy.com.de",
+      "https://tt.opnxng.com",
+      "https://tiktok.wpme.pl",
+      "https://proxitok.belloworld.it"
     ]
   },
   "proxigram": {
@@ -348,14 +321,16 @@
   },
   "redlib": {
     "clearnet": [
-      "https://redlib.catsarch.com",
-      "https://redlib.perennialte.ch",
+      "https://safereddit.com",
+      "https://redlib.reallyaweso.me",
+      "https://redlib.hbubli.cc",
+      "https://redlib.utilibre.org",
+      "https://redlib.zanity.net",
       "https://redlib.r4fo.com",
-      "https://red.artemislena.eu",
-      "https://redlib.privacyredirect.com",
+      "https://redlib.privadency.com",
+      "https://redlib.cow.rip",
       "https://redlib.nadeko.net",
-      "https://redlib.orangenet.cc",
-      "https://redlib.privadency.com"
+      "https://redlib.thepixora.com"
     ]
   },
   "rimgo": {
@@ -377,12 +352,11 @@
       "https://rimgo.aketawi.space",
       "https://imgur.nerdvpn.de",
       "https://rimgo.canine.tools",
-      "https://rimgo.astrial.org",
       "https://r.opnxng.com",
-      "https://rg.kuuro.net",
       "https://rimgo.proxik.cloud",
       "https://anaimg.starbeamrainbowlabs.com",
-      "https://rimgo.wuemeli.com"
+      "https://rimgo.wuemeli.com",
+      "https://rimgo.manerakai.com"
     ]
   },
   "ruralDictionary": {
@@ -409,88 +383,94 @@
   },
   "scribe": {
     "clearnet": [
+      "https://scribe.rip",
       "https://scribe.nixnet.services",
       "https://scribe.rawbit.ninja",
-      "https://sc.vern.cc",
       "https://m.opnxng.com",
       "https://scribe.r4fo.com",
+      "https://sc.vern.cc",
       "https://scribe.privacyredirect.com"
     ]
   },
   "searxng": {
     "clearnet": [
+      "https://anonsearch.win",
       "https://baresearch.org",
-      "https://copp.gg",
-      "https://etsi.me",
       "https://failsearx.culturanerd.it",
       "https://find.xenorio.xyz",
       "https://grep.vim.wtf",
       "https://kantan.cat",
-      "https://ooglester.com",
+      "https://libresearch.space",
       "https://opnxng.com",
+      "https://oziway.net",
       "https://paulgo.io",
       "https://priv.au",
-      "https://search.2b9t.xyz",
-      "https://search.abohiccups.com",
+      "https://sear.lurx.net",
       "https://search.anoni.net",
+      "https://search.banke.cloud",
       "https://search.bladerunn.in",
       "https://search.catboy.house",
       "https://search.chocolatemoo53.com",
       "https://search.ctq.ro",
+      "https://search.dnslister.com",
       "https://search.einfachzocken.eu",
       "https://search.ethibox.fr",
       "https://search.femboy.ad",
       "https://search.hbubli.cc",
       "https://search.im-in.space",
-      "https://search.indst.eu",
       "https://search.inetol.net",
-      "https://search.internetsucks.net",
+      "https://search.jeremyh.xyz",
       "https://search.liuzj.net",
-      "https://search.mdosch.de",
-      "https://search.mectov.my.id",
+      "https://search.lumy.live",
       "https://search.minus27315.dev",
+      "https://search.mizuki.st",
       "https://search.pereira.is",
       "https://search.pi.vps.pw",
       "https://search.privacyredirect.com",
       "https://search.rhscz.eu",
-      "https://search.root.hr",
       "https://search.rowie.at",
-      "https://search.sapti.me",
-      "https://search.seddens.net",
       "https://search.serpensin.com",
+      "https://search.spiralab.org",
       "https://search.undertale.uk",
       "https://search.unredacted.org",
-      "https://search.url4irl.com",
-      "https://search.wdpserver.com",
+      "https://search.utilibre.org",
+      "https://search.yuri.llc",
       "https://search.zina.dev",
-      "https://searx.ankha.ac",
       "https://searx.dresden.network",
+      "https://searx.githo.st",
+      "https://searx.linxx.net",
       "https://searx.mbuf.net",
       "https://searx.mxchange.org",
       "https://searx.namejeff.xyz",
       "https://searx.oloke.xyz",
       "https://searx.ononoki.org",
       "https://searx.party",
-      "https://searx.perennialte.ch",
-      "https://searx.rajimayur.me",
       "https://searx.redgarden.cv",
       "https://searx.rhscz.eu",
       "https://searx.ro",
       "https://searx.sev.monster",
+      "https://searx.thefloatinglab.world",
       "https://searx.tiekoetter.com",
       "https://searx.tsmdt.de",
-      "https://searx.tuxcloud.net",
+      "https://searxng.buffon.cloud",
       "https://searxng.canine.tools",
       "https://searxng.cups.moe",
       "https://searxng.deggo.fyi",
-      "https://searxng.fishfvch.com",
+      "https://searxng.eshnetwork.space",
       "https://searxng.gdebest.net",
-      "https://searxng.gr",
+      "https://searxng.jaydenha.uk",
+      "https://searxng.moonshadow.dev",
+      "https://searxng.paralaxitaentomology.org",
       "https://searxng.shreven.org",
       "https://searxng.site",
+      "https://searxng.tr",
       "https://searxng.website",
       "https://searxng.wuemeli.com",
+      "https://shrt.win",
+      "https://sx.catgirl.cloud",
+      "https://sx.xo.st",
       "https://www.gruble.de",
+      "https://www.isci.si",
       "https://xka.cz"
     ]
   },
@@ -537,7 +517,6 @@
   },
   "skunkyArt": {
     "clearnet": [
-      "https://lost-skunk.cc",
       "https://sa.orehus.club",
       "https://skunky.bloat.cat",
       "https://skunkyart.lumaeris.com",
@@ -557,13 +536,11 @@
       "https://tent.bloat.cat",
       "https://tent.canine.tools",
       "https://tent.deep-swarm.xyz",
-      "https://tent.lab8.cz",
-      "https://tent.nbh.ax",
       "https://tent.private.coffee",
       "https://tent.sny.sh",
-      "https://tn.dc09.ru",
-      "https://tn.maid.zone",
-      "https://tn.vern.cc"
+      "https://tent.xnand.xyz",
+      "https://tn.dc09.xyz",
+      "https://tn.maid.zone"
     ]
   },
   "whoogle": {
@@ -575,17 +552,17 @@
   },
   "wikiless": {
     "clearnet": [
-      "https://wiki.froth.zone",
-      "https://wikiless.northboot.xyz",
+      "https://wikiless.org",
       "https://wikiless.tiekoetter.com",
+      "https://wiki.adminforge.de",
+      "https://wikiless.r4fo.com",
+      "https://wiki.seitan-ayoub.lol",
+      "https://wikiless.northboot.xyz",
       "https://wl.vern.cc",
       "https://wikiless.rawbit.ninja",
       "https://wikiless.funami.tech",
-      "https://wiki.adminforge.de",
       "https://wiki.owo.si",
-      "https://w.sneed.network",
-      "https://wikiless.r4fo.com",
-      "https://wiki.seitan-ayoub.lol"
+      "https://w.sneed.network"
     ]
   }
 }

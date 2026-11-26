@@ -5,55 +5,81 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Freedirect</title>
   <style>
-    :root { color-scheme: light dark; --bg: oklch(1 0 0); --ink: oklch(0.205 0.018 255); --muted: oklch(0.46 0.018 255); --primary: oklch(0.68 0.155 87); --border: oklch(0.88 0.008 255); --error: oklch(0.55 0.18 28); }
-    @media (prefers-color-scheme: dark) { :root { --bg: oklch(0.12 0 0); --ink: oklch(0.93 0 0); --muted: oklch(0.72 0.012 255); --border: oklch(0.32 0.012 255); } }
+    :root {
+      color-scheme: light dark;
+      --bg: oklch(1 0 0);
+      --surface: oklch(0.97 0.004 90);
+      --ink: oklch(0.2 0.015 255);
+      --muted: oklch(0.48 0.015 255);
+      --primary: oklch(0.68 0.155 87);
+      --border: oklch(0.89 0.006 255);
+      --ok: oklch(0.55 0.13 155);
+      --warn: oklch(0.62 0.14 75);
+      --err: oklch(0.55 0.18 28);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: oklch(0.14 0.004 255);
+        --surface: oklch(0.2 0.006 255);
+        --ink: oklch(0.94 0 0);
+        --muted: oklch(0.7 0.01 255);
+        --border: oklch(0.3 0.01 255);
+      }
+    }
     * { box-sizing: border-box; }
-    html { min-width: 300px; }
-    body { width: min(100vw, 420px); min-width: 300px; max-width: 100%; margin: 0 auto; padding: 12px 14px 14px; color: var(--ink); background: var(--bg); font: -apple-system-body; -webkit-text-size-adjust: 100%; }
-    header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-    header hgroup { flex: 1; min-width: 0; }
-    h1 { margin: 0; font-size: 16px; font-weight: 590; line-height: 1.2; }
-    .status { color: var(--muted); font-size: 12px; line-height: 1.3; }
-    .status.error { color: var(--error); font-weight: 590; }
-    .status.ok { color: color-mix(in oklch, var(--ink), transparent 20%); }
-    button { width: 100%; min-height: 38px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--ink); padding: 8px 12px; font: inherit; font-size: 13px; cursor: pointer; transition: background 0.12s; }
-    button:active { background: var(--border); }
-    button.primary { border-color: transparent; background: var(--primary); color: white; font-weight: 590; }
-    button.primary:active { background: color-mix(in oklch, var(--primary), black 18%); }
-    button:disabled { cursor: not-allowed; opacity: 0.55; }
-    button:focus-visible, input:focus-visible { outline: 2.5px solid color-mix(in oklch, var(--primary), white 40%); outline-offset: 2px; }
-    .switch { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; white-space: nowrap; flex-shrink: 0; }
-    .switch input { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
-    .switch span { font-size: 13px; color: var(--muted); }
-    .panel { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
-    .panel-row { display: flex; align-items: baseline; gap: 10px; }
-    .panel-label { font-weight: 590; font-size: 13px; color: var(--ink); white-space: nowrap; }
-    .panel-value { color: var(--muted); font-size: 13px; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+    html { min-width: 310px; }
+    body { width: min(100vw, 380px); min-width: 310px; margin: 0 auto; padding: 14px; color: var(--ink); background: var(--bg); font: -apple-system-body; -webkit-text-size-adjust: 100%; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    h1 { margin: 0; font-size: 16px; font-weight: 640; letter-spacing: -0.01em; }
+    .status { display: inline-flex; align-items: center; font-size: 11px; font-weight: 590; padding: 2px 8px; border-radius: 999px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
+    .status.ok { color: var(--ok); border-color: color-mix(in oklch, var(--ok), transparent 65%); }
+    .status.warn { color: var(--warn); border-color: color-mix(in oklch, var(--warn), transparent 65%); }
+    .status.err { color: var(--err); border-color: color-mix(in oklch, var(--err), transparent 65%); }
+    .switch { position: relative; display: inline-flex; align-items: center; cursor: pointer; flex-shrink: 0; }
+    .switch input { appearance: none; -webkit-appearance: none; width: 42px; height: 24px; border-radius: 999px; background: var(--border); margin: 0; cursor: pointer; transition: background 0.16s; position: relative; }
+    .switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.22); transition: transform 0.16s; }
+    .switch input:checked { background: var(--primary); }
+    .switch input:checked::after { transform: translateX(18px); }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; margin-bottom: 12px; }
+    .panel-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .panel-label { font-size: 11px; font-weight: 590; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .panel-value { font-size: 13px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .panel-detail { color: var(--muted); font-size: 12px; line-height: 1.35; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
     .actions { display: grid; gap: 8px; }
-    .actions .secondary { font-size: 13px; color: var(--muted); }
-    @media (max-width: 320px) { body { padding: 10px; } }
+    .action-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+    button { width: 100%; min-height: 36px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--ink); padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 540; cursor: pointer; transition: background 0.12s, opacity 0.12s; }
+    button:active { opacity: 0.78; }
+    button.primary { border-color: transparent; background: var(--primary); color: white; font-weight: 600; }
+    button.ghost { background: transparent; color: var(--muted); }
+    button:focus-visible, input:focus-visible { outline: 2.5px solid color-mix(in oklch, var(--primary), white 30%); outline-offset: 2px; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <header>
-    <hgroup>
+    <div class="brand">
       <h1 data-i18n="extensionName">Freedirect</h1>
-      <div class="status" id="status" data-i18n="popupLoading" aria-live="polite">Loading…</div>
-    </hgroup>
-    <label class="switch"><input id="enabled" type="checkbox"> <span data-i18n="popupOn">On</span></label>
+      <span class="status" id="status" data-i18n="popupLoading" aria-live="polite">Loading…</span>
+    </div>
+    <label class="switch" aria-label="Enable Freedirect"><input id="enabled" type="checkbox"></label>
   </header>
 
   <section class="panel" aria-label="Current page">
-    <div class="panel-row"><span class="panel-label" data-i18n="popupCurrentPage">Page</span><span id="pageMatch" class="panel-value" aria-live="polite">—</span></div>
+    <div class="panel-row">
+      <span class="panel-label" data-i18n="popupCurrentPage">Page</span>
+      <span id="pageMatch" class="panel-value" aria-live="polite">—</span>
+    </div>
     <div class="panel-detail" id="pageTarget" aria-live="polite">—</div>
   </section>
 
   <div class="actions">
-    <button class="primary hidden" id="primaryAction" data-i18n="popupRedirectPage">Open</button>
-    <button class="hidden" id="farsideAction" data-i18n="popupFarside">Reload with Farside</button>
-    <button id="options" data-i18n="popupSettings">Settings</button>
+    <button class="primary hidden" id="primaryAction" data-i18n="popupRedirectPage">Redirect page</button>
+    <div class="action-row">
+      <button class="hidden" id="farsideAction" data-i18n="popupFarside">Reload with Farside</button>
+      <button class="hidden" id="excludeAction" data-i18n="popupExcludePath">Exclude path</button>
+    </div>
+    <button class="ghost" id="options" data-i18n="popupSettings">Settings</button>
   </div>
 
   <script src="popup.js"></script>

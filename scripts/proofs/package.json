@@ -1,0 +1,14 @@
+{
+  "name": "freedirect-policy-proofs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node verify.mjs"
+  },
+  "dependencies": {
+    "gdp-wired": "0.61.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

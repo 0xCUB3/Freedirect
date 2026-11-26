@@ -59,6 +59,9 @@ node --check "Shared (Extension)/Resources/options.js"
 node scripts/validate-catalog.mjs
 node scripts/validate-ui.mjs
 node scripts/validate-icloud-sync.mjs
+if [ -d scripts/proofs/node_modules/gdp-wired ]; then
+  node scripts/proofs/verify.mjs
+fi
 python3 -m py_compile scripts/safaridriver-extension-smoke.py
 bash -n scripts/check-safari-extension-install.sh
 bash -n scripts/build-dmg.sh

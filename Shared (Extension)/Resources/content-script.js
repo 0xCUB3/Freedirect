@@ -54,7 +54,9 @@ function unwrappedOutboundUrl(href) {
   return url.href
 }
 
-function rewriteAnchorHref(anchor, target) {
+function rewriteAnchorHref(anchor, original, target) {
+  if (!anchor.dataset.freedirectOriginal) anchor.dataset.freedirectOriginal = original
+  anchor.dataset.freedirectTarget = target
   anchor.href = target
   anchor.removeAttribute('ping')
   anchor.rel = [anchor.rel, 'noreferrer'].filter(Boolean).join(' ')
@@ -72,12 +74,13 @@ async function rewriteRedirectableLinks() {
     const pendingUrls = []
     const anchorsByUrl = new Map()
     for (const anchor of anchors) {
+      if (anchor.dataset.freedirectTarget && anchor.href === anchor.dataset.freedirectTarget) continue
       const original = unwrappedOutboundUrl(anchor.href)
-      if (!original || original === anchor.href && anchor.dataset.freedirectChecked === original) continue
+      if (!original || (original === anchor.href && anchor.dataset.freedirectChecked === original)) continue
       anchor.dataset.freedirectChecked = original
       let target = linkRewriteCache.get(original)
       if (target !== undefined) {
-        if (target) rewriteAnchorHref(anchor, target)
+        if (target) rewriteAnchorHref(anchor, original, target)
         continue
       }
       if (!anchorsByUrl.has(original)) {
@@ -95,7 +98,7 @@ async function rewriteRedirectableLinks() {
         linkRewriteCache.set(url, target)
         if (target) {
           for (const anchor of anchorsByUrl.get(url) ?? []) {
-            if (unwrappedOutboundUrl(anchor.href) === url) rewriteAnchorHref(anchor, target)
+            if (unwrappedOutboundUrl(anchor.href) === url) rewriteAnchorHref(anchor, url, target)
           }
         }
       })
@@ -127,18 +130,32 @@ function startLinkRewriteObserver() {
   } catch {}
 }
 
+function redirectConfigFingerprint(state) {
+  if (!state || typeof state !== 'object') return ''
+  const services = state.services && typeof state.services === 'object'
+    ? Object.fromEntries(Object.entries(state.services).map(([id, config]) => [id, [Boolean(config?.enabled), config?.frontend ?? null, config?.instance ?? null]]))
+    : null
+  return JSON.stringify([Boolean(state.globalEnabled), state.exclusions ?? [], state.diagnostics?.bypassedUrls ?? [], services])
+}
+
 function resetRewrittenLinks() {
   linkRewriteCache.clear()
-  for (const anchor of document.querySelectorAll('a[data-freedirect-checked]')) {
-    const original = anchor.dataset.freedirectChecked
+  for (const anchor of document.querySelectorAll('a[data-freedirect-checked], a[data-freedirect-original]')) {
+    const original = anchor.dataset.freedirectOriginal || anchor.dataset.freedirectChecked
+    const wasRewritten = Boolean(anchor.dataset.freedirectOriginal) || (Boolean(anchor.dataset.freedirectChecked) && anchor.href !== anchor.dataset.freedirectChecked)
+    delete anchor.dataset.freedirectOriginal
+    delete anchor.dataset.freedirectTarget
     delete anchor.dataset.freedirectChecked
-    if (original) anchor.href = original
+    if (wasRewritten && original) anchor.href = original
   }
   startLinkRewriteObserver()
 }
 
 api.storage?.onChanged?.addListener((changes, areaName) => {
-  if (areaName === 'local' && changes.freedirectState) resetRewrittenLinks()
+  if (areaName !== 'local' || !changes.freedirectState) return
+  const change = changes.freedirectState
+  if (change.oldValue && change.newValue && redirectConfigFingerprint(change.oldValue) === redirectConfigFingerprint(change.newValue)) return
+  resetRewrittenLinks()
 })
 
 async function runFallbackRedirect() {
@@ -166,10 +183,11 @@ async function runFallbackRedirect() {
 function looksLikeServerErrorPage() {
   const title = String(document?.title || '').trim().toLowerCase()
   const text = String(document?.body?.innerText || '').trim().slice(0, 2500).toLowerCase()
-  const shortPage = text.length < 1200
-  if (/^(502|503|504)\b/.test(title) || /\b(bad gateway|service unavailable|gateway timeout)\b/.test(title)) return true
+  const shortPage = text.length < 1500
+  if (/^(429|500|502|503|504|52[0-6]|530)\b/.test(title) || /\b(bad gateway|service unavailable|gateway timeout|too many requests|rate limit(?:ed| exceeded)?|origin error|internal server error)\b/.test(title)) return true
   if (!shortPage) return false
-  return /\b(502|503|504)\b/.test(text) && /\b(bad gateway|service unavailable|gateway timeout|origin error|connection timed out)\b/.test(text)
+  if (/\b(429|500|502|503|504|52[0-6]|530)\b/.test(text) && /\b(bad gateway|service unavailable|gateway timeout|origin error|connection timed out|too many requests|rate limit(?:ed| exceeded)?|internal server error)\b/.test(text)) return true
+  return /\b(rate limit exceeded|too many requests)\b/.test(text)
 }
 
 async function runFarsideErrorFallback() {

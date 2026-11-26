@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "freedirect-policy-proofs",
+      "dependencies": {
+        "gdp-wired": "0.61.0",
+      },
+    },
+  },
+  "packages": {
+    "gdp-wired": ["gdp-wired@0.61.0", "", { "peerDependencies": { "@gdp-ts/core": ">=0.1.0", "typescript": ">=5.0.0" }, "optionalPeers": ["@gdp-ts/core", "typescript"], "bin": { "gdp-wired": "dist/core/cli.js", "gdp-wired-check": "dist/interchange/cli.js", "gdp-wired-agent-consult": "dist/core/agent-consult/cli.js" } }, "sha512-VGm58YF4KtUTcBHi329fh0qSd5lqNQJc27aiN6xHMHIPoYTeIwAIcAcLHAeUP+7/+8sdF7pHIhwGyS2rWddFoA=="],
+  }
+}

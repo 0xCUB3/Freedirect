@@ -5,216 +5,219 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Freedirect Settings</title>
   <style>
-    :root { color-scheme: light dark; --bg: oklch(1 0 0); --surface: oklch(0.975 0.003 91.3); --elevated: oklch(0.955 0.006 91.3); --ink: oklch(0.205 0.018 255); --muted: oklch(0.46 0.018 255); --primary: oklch(0.68 0.155 87); --border: oklch(0.88 0.008 255); --error: oklch(0.55 0.18 28); --success: oklch(0.55 0.12 155); --warning: oklch(0.62 0.13 75); }
-    @media (prefers-color-scheme: dark) { :root { --bg: oklch(0.12 0 0); --surface: oklch(0.18 0.006 255); --elevated: oklch(0.23 0.01 255); --ink: oklch(0.93 0 0); --muted: oklch(0.72 0.012 255); --border: oklch(0.32 0.012 255); } }
+    :root {
+      color-scheme: light dark;
+      --bg: oklch(0.985 0.002 90);
+      --card: oklch(1 0 0);
+      --elevated: oklch(0.955 0.005 90);
+      --ink: oklch(0.19 0.015 255);
+      --muted: oklch(0.47 0.015 255);
+      --primary: oklch(0.68 0.155 87);
+      --border: oklch(0.89 0.006 255);
+      --err: oklch(0.55 0.18 28);
+      --ok: oklch(0.54 0.13 155);
+      --warn: oklch(0.62 0.14 75);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: oklch(0.12 0.004 255);
+        --card: oklch(0.17 0.006 255);
+        --elevated: oklch(0.22 0.008 255);
+        --ink: oklch(0.94 0 0);
+        --muted: oklch(0.7 0.01 255);
+        --border: oklch(0.29 0.01 255);
+      }
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: var(--bg); font: -apple-system-body; }
-    main { max-width: 1240px; margin: 0 auto; padding: 18px clamp(12px, 3vw, 28px) 36px; }
-    header { display: grid; grid-template-columns: minmax(170px, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0 14px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
-    h1 { margin: 0; font-size: 20px; font-weight: 640; line-height: 1.2; }
-    h2 { margin: 0 0 10px; font-size: 15px; font-weight: 590; }
-    button, select, input[type='text'], input[type='search'], textarea { border: 1px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--ink); padding: 7px 10px; font: inherit; font-size: 13px; }
-    button { cursor: pointer; transition: background 0.12s; }
-    button:active { background: var(--border); }
-    button:disabled { cursor: not-allowed; opacity: 0.55; }
-    button.primary { background: var(--primary); border-color: transparent; color: white; font-weight: 590; }
-    button.primary:active { background: color-mix(in oklch, var(--primary), black 18%); }
-    button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2.5px solid color-mix(in oklch, var(--primary), white 40%); outline-offset: 2px; }
-    .toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; align-items: center; }
-    .profile-control { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
-    .profile-row { display: flex; gap: 6px; align-items: center; }
-    .profile-row select { min-width: 120px; max-width: 180px; }
-    .filters { display: grid; grid-template-columns: minmax(230px, 1fr) auto auto auto; gap: 8px; align-items: end; margin: 12px 0 8px; }
-    .field { display: grid; gap: 4px; }
-    .field-label { color: var(--muted); font-size: 12px; line-height: 1.2; }
-    .switch { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; }
-    .switch input { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
-    .list-meta { display: flex; justify-content: space-between; align-items: center; min-height: 28px; margin: 0 0 8px; }
-    .summary { color: var(--muted); font-size: 12px; }
-    .list-controls { display: inline-flex; align-items: center; gap: 8px; }
-    .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
-    .segmented button { border: none; border-radius: 0; padding: 5px 10px; font-size: 12px; color: var(--muted); background: transparent; min-height: 28px; }
+    body { margin: 0; color: var(--ink); background: var(--bg); font: -apple-system-body; -webkit-text-size-adjust: 100%; }
+    main { max-width: 980px; margin: 0 auto; padding: 16px clamp(12px, 3vw, 24px) 44px; display: grid; gap: 16px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .title-group { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 22px; font-weight: 660; letter-spacing: -0.02em; }
+    h2 { margin: 0; font-size: 15px; font-weight: 620; }
+    button, select, input[type='text'], input[type='search'], textarea {
+      border: 1px solid var(--border); border-radius: 9px; background: var(--card); color: var(--ink);
+      padding: 6px 10px; font: inherit; font-size: 13px;
+    }
+    button { cursor: pointer; font-weight: 520; transition: background 0.12s, opacity 0.12s; }
+    button:active { opacity: 0.78; }
+    button:disabled { cursor: not-allowed; opacity: 0.5; }
+    button.primary { background: var(--primary); border-color: transparent; color: white; font-weight: 600; }
+    button.danger { color: var(--err); }
+    button.subtle { background: transparent; color: var(--muted); }
+    button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2.5px solid color-mix(in oklch, var(--primary), white 30%); outline-offset: 2px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .switch { position: relative; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .switch input { appearance: none; -webkit-appearance: none; width: 38px; height: 22px; border-radius: 999px; background: var(--border); margin: 0; cursor: pointer; transition: background 0.16s; position: relative; flex-shrink: 0; }
+    .switch input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: white; box-shadow: 0 1px 2px rgba(0,0,0,0.22); transition: transform 0.16s; }
+    .switch input:checked { background: var(--primary); }
+    .switch input:checked::after { transform: translateX(16px); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .controls input[type='search'] { flex: 1 1 220px; min-width: 180px; }
+    .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; background: var(--card); }
+    .segmented button { border: 0; border-radius: 0; padding: 5px 11px; font-size: 12px; color: var(--muted); background: transparent; min-height: 30px; }
     .segmented button:not(:last-child) { border-right: 1px solid var(--border); }
-    .segmented button.active { background: var(--elevated); color: var(--ink); font-weight: 590; }
-    .sort-control { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
-    .sort-control select { padding: 5px 26px 5px 8px; border-radius: 8px; font-size: 12px; }
-    .services { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
-    .service { display: grid; grid-template-columns: 34px minmax(200px, 1.2fr) minmax(140px, 0.7fr) minmax(240px, 1.1fr) minmax(160px, auto); gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
+    .segmented button.active { background: var(--elevated); color: var(--ink); font-weight: 600; }
+    .summary { color: var(--muted); font-size: 12px; }
+    .card { border: 1px solid var(--border); border-radius: 14px; background: var(--card); overflow: hidden; }
+    .service { display: grid; grid-template-columns: 40px minmax(150px, 1fr) minmax(120px, 0.6fr) minmax(180px, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
     .service:first-child { border-top: 0; }
-    .service:hover { background: color-mix(in oklch, var(--elevated), transparent 30%); }
-    .service.disabled { opacity: 0.68; }
-    .toggle { display: grid; place-items: center; }
+    .service.disabled { opacity: 0.62; }
+    .service:hover { background: color-mix(in oklch, var(--elevated), transparent 45%); }
     .name { min-width: 0; }
-    .name strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .hosts { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .name strong { display: block; font-size: 14px; font-weight: 590; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hosts { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .frontend-chip { font-size: 12px; color: var(--muted); padding: 4px 8px; border-radius: 7px; background: var(--elevated); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .service select { min-width: 0; width: 100%; }
-    .action-buttons { display: flex; gap: 6px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
-    button.icon { width: 28px; min-width: 28px; height: 28px; padding: 0; border-color: transparent; background: transparent; color: var(--muted); font-size: 18px; line-height: 1; }
-    button.icon.active { color: var(--primary); }
-    button.icon:hover { background: var(--elevated); border-color: var(--border); }
-    .badge { display: inline-flex; justify-content: center; align-items: center; width: 78px; min-height: 24px; border-radius: 999px; padding: 3px 8px; background: var(--elevated); color: var(--muted); font-size: 12px; white-space: nowrap; flex-shrink: 0; box-sizing: content-box; }
-    .badge.na { color: var(--muted); }
-    .ok { color: var(--success); } .bad { color: var(--error); } .warn { color: var(--warning); }
-    details { margin-top: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 12px; }
-    summary { cursor: pointer; font-weight: 590; }
-    .details-grid { display: grid; gap: 12px; margin-top: 12px; }
-    .details-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .details-row.align-end { align-items: end; }
-    .muted { color: var(--muted); }
-    ul { margin: 8px 0 0; padding-left: 18px; }
-    #bypasses { word-break: break-word; overflow-wrap: anywhere; }
-    dialog { width: min(520px, calc(100vw - 32px)); border: 1px solid var(--border); border-radius: 14px; padding: 0; background: var(--bg); color: var(--ink); box-shadow: 0 18px 60px color-mix(in oklch, black, transparent 78%); }
-    dialog::backdrop { background: color-mix(in oklch, black, transparent 62%); }
+    .row-actions { display: flex; gap: 5px; align-items: center; justify-content: flex-end; }
+    .badge { display: inline-flex; justify-content: center; align-items: center; min-width: 66px; height: 28px; border-radius: 999px; padding: 0 9px; background: var(--elevated); color: var(--muted); border: 1px solid transparent; font-size: 11px; font-weight: 580; white-space: nowrap; cursor: pointer; }
+    .badge:hover { border-color: var(--border); }
+    .badge.ok { color: var(--ok); }
+    .badge.bad { color: var(--err); }
+    .badge.warn { color: var(--warn); }
+    .badge.na { cursor: default; }
+    .btn-sm { padding: 4px 8px; font-size: 12px; height: 28px; border-radius: 8px; }
+    .panel { border: 1px solid var(--border); border-radius: 14px; background: var(--card); padding: 14px; display: grid; gap: 12px; }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .row input[type='text'] { flex: 1 1 220px; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 2px 0; }
+    .muted { color: var(--muted); font-size: 13px; margin: 0; }
+    .ok { color: var(--ok); } .bad { color: var(--err); } .warn { color: var(--warn); }
+    ul.clean { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .chip-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 9px; background: var(--elevated); font-size: 12px; word-break: break-word; overflow-wrap: anywhere; }
+    .chip-row code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    details.panel { padding: 12px 14px; }
+    details summary { cursor: pointer; font-weight: 620; font-size: 15px; }
+    .details-body { display: grid; gap: 12px; margin-top: 12px; }
+    textarea { width: 100%; min-height: 92px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; resize: vertical; }
+    pre { margin: 0; padding: 10px; border-radius: 9px; background: var(--elevated); font-size: 11px; overflow: auto; max-height: 260px; white-space: pre-wrap; }
+    dialog { width: min(460px, calc(100vw - 28px)); border: 1px solid var(--border); border-radius: 14px; padding: 0; background: var(--card); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    dialog::backdrop { background: rgba(0,0,0,0.45); }
     .dialog-body { display: grid; gap: 12px; padding: 16px; }
-    .dialog-body h2 { margin: 0; }
-    .dialog-body label { display: grid; gap: 5px; color: var(--muted); }
-    .dialog-body label span { font-size: 12px; }
-    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }
-    .danger { color: var(--error); }
-    .empty-state { color: var(--muted); font-size: 13px; font-style: italic; }
-    @media (max-width: 940px) { header, .filters, .service { grid-template-columns: 1fr; } .toolbar > button { width: 100%; } .list-meta { align-items: flex-start; flex-direction: column; } .toolbar, .action-buttons { justify-content: flex-start; } .profile-control { align-items: flex-start; flex-direction: column; width: 100%; } .profile-row, .profile-row select { width: 100%; max-width: none; } .action-buttons { flex-wrap: wrap; gap: 6px; } .toggle { place-items: start; } }
+    .dialog-body label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .hidden, [hidden] { display: none !important; }
+    @media (max-width: 820px) {
+      .service { grid-template-columns: 40px 1fr; gap: 8px; }
+      .service select, .service .frontend-chip, .row-actions { grid-column: 1 / -1; }
+      .row-actions { justify-content: flex-start; flex-wrap: wrap; }
+    }
   </style>
 </head>
 <body>
 <main>
   <header>
-    <h1 data-i18n="optionsTitle">Freedirect Settings</h1>
+    <div class="title-group">
+      <h1 data-i18n="optionsTitle">Freedirect</h1>
+      <span id="serviceSummary" class="summary" aria-live="polite">—</span>
+    </div>
     <div class="toolbar">
-      <label class="profile-control"><span data-i18n="profile">Profile</span><span class="profile-row"><select id="profile" data-i18n-aria-label="profile" aria-label="Profile"></select><button id="saveProfile" type="button">Save…</button></span></label>
-      <button id="refreshInstances" data-i18n="refreshInstances">Update instance lists</button>
-      <button id="rebuild" class="primary" data-i18n="rebuildRules">Rebuild rules</button>
+      <button id="presetBalanced" type="button" data-i18n="presetBalanced">Balanced</button>
+      <button id="enableAll" type="button" data-i18n="enableAll">Enable all</button>
+      <button id="disableAll" type="button" data-i18n="disableAll">Disable all</button>
+      <button id="bestAll" type="button" class="primary" data-i18n="selectBestAll">Pick fastest</button>
     </div>
   </header>
 
-  <section aria-labelledby="servicesHeading">
-    <h2 id="servicesHeading" data-i18n="services">Services</h2>
-    <div class="filters">
+  <section aria-label="Services">
+    <div class="controls">
       <input id="serviceSearch" type="search" data-i18n-placeholder="searchServices" data-i18n-aria-label="searchServices" placeholder="Search services" aria-label="Search services">
-      <button id="enableAll" data-i18n="enableAll">Enable all</button>
-      <button id="disableAll" data-i18n="disableAll">Disable all</button>
-      <button id="resetDefaults" data-i18n="resetDefaults">Reset defaults</button>
-    </div>
-    <div class="list-meta">
-      <div id="serviceSummary" class="summary" aria-live="polite">—</div>
-      <div class="list-controls">
-        <div class="segmented" id="serviceFilter" role="radiogroup" aria-label="Filter services">
-          <button data-filter="all" class="active" role="radio" aria-checked="true">All</button>
-          <button data-filter="enabled" role="radio" aria-checked="false">Enabled</button>
-          <button data-filter="disabled" role="radio" aria-checked="false">Disabled</button>
-        </div>
-        <label class="sort-control">Order <select id="sortOrder" aria-label="Sort services"><option value="smart">Smart</option><option value="name">Name</option><option value="enabled">Enabled first</option><option value="health">Health</option></select></label>
+      <div class="segmented" id="serviceFilter" role="radiogroup" aria-label="Filter services">
+        <button type="button" data-filter="all" class="active" role="radio" aria-checked="true">All</button>
+        <button type="button" data-filter="enabled" role="radio" aria-checked="false">Enabled</button>
+        <button type="button" data-filter="disabled" role="radio" aria-checked="false">Disabled</button>
       </div>
     </div>
-    <div id="services" class="services" aria-live="polite"></div>
+    <div id="services" class="card" aria-live="polite"></div>
   </section>
 
-  <dialog id="profileDialog">
-    <form method="dialog" class="dialog-body">
-      <h2 data-i18n="saveProfileTitle">Save profile</h2>
-      <p class="muted" data-i18n="saveProfileHint">Save the current enabled services as a named profile.</p>
-      <label><span data-i18n="profileName">Profile name</span><input id="profileName" type="text" data-i18n-placeholder="profileNamePlaceholder" placeholder="e.g. My setup" autofocus></label>
-      <div class="dialog-actions">
-        <button value="cancel" data-i18n="cancel">Cancel</button>
-        <button id="confirmSaveProfile" class="primary" value="save" type="button" data-i18n="save">Save</button>
-      </div>
-    </form>
-  </dialog>
-
-  <dialog id="customDialog">
-    <form method="dialog" class="dialog-body">
-      <h2 id="customTitle">Custom instances</h2>
-      <p id="customHint" class="muted">Choose which frontend type this URL belongs to.</p>
-      <label><span>Frontend type</span><select id="customFrontendType"></select></label>
-      <label id="customFrontendNameRow" class="hidden"><span>New frontend type name</span><input id="customFrontendName" type="text" placeholder="e.g. Libreddit"></label>
-      <label><span>Instance URL</span><input id="customInstanceUrl" type="text" placeholder="https://example.com"></label>
-      <div class="dialog-actions">
-        <button id="removeCustomFrontend" class="danger" value="remove" type="button">Remove custom type</button>
-        <button value="cancel">Cancel</button>
-        <button id="saveCustom" class="primary" value="save" type="button">Save</button>
-      </div>
-    </form>
-  </dialog>
-
-  <details>
-    <summary data-i18n="diagnostics">Diagnostics</summary>
-    <div class="details-grid">
-      <p id="diag" class="muted" aria-live="polite">Loading…</p>
-      <div class="details-row">
-        <button id="runSanity" class="primary" data-i18n="runSanityCheck">Run sanity check</button>
-        <button id="checkAll" data-i18n="checkSelectedInstances">Check selected instances</button>
-        <button id="bestAll" data-i18n="selectBestAll">Best all</button>
-        <button id="showCommands" data-i18n="showCommands">Show commands</button>
-        <button id="clearBypasses" data-i18n="clearBypasses">Clear bypasses</button>
-      </div>
-      <pre id="sanityReport" aria-live="polite">Sanity check not run.</pre>
-      <ul id="commands" class="muted" aria-live="polite"></ul>
-      <ul id="bypasses" class="muted" aria-live="polite"></ul>
+  <section class="panel" aria-label="Exclusions">
+    <div class="panel-header">
+      <h2 data-i18n="exclusions">Exclusions</h2>
+      <button id="clearExclusions" type="button" class="subtle btn-sm" data-i18n="clearExclusions">Clear</button>
     </div>
-  </details>
+    <p class="muted" data-i18n="exclusionsHint">Skip redirecting specific domains or paths (for example, instagram.com/specificpath).</p>
+    <div class="row">
+      <input id="exclusionPattern" type="text" data-i18n-placeholder="exclusionPlaceholder" data-i18n-aria-label="exclusionPlaceholder" placeholder="e.g. instagram.com/specificpath" aria-label="Domain or path to exclude">
+      <button id="addExclusion" type="button" data-i18n="addExclusion">Add</button>
+    </div>
+    <ul id="exclusionsList" class="clean" aria-live="polite"></ul>
+    <div id="bypassesWrap" class="hidden">
+      <hr class="divider">
+      <div class="panel-header">
+        <span class="summary" data-i18n="bypasses">Temporary bypasses</span>
+        <button id="clearBypasses" type="button" class="subtle btn-sm" data-i18n="clearBypasses">Clear bypasses</button>
+      </div>
+      <ul id="bypasses" class="clean" aria-live="polite"></ul>
+    </div>
+  </section>
 
-  <details>
-    <summary>Farside</summary>
-    <div class="details-grid">
-      <p class="muted">Fallback keeps your selected instance as the default, then retries through <a href="https://farside.link" target="_blank" rel="noreferrer">Farside</a> when needed.</p>
-      <label class="switch"><input id="farsideFallbackEnabled" type="checkbox"> <span>Use Farside fallback</span></label>
-      <div class="details-row align-end">
-        <label class="field"><span class="field-label">Base URL</span><input id="farsideBaseUrl" type="text" placeholder="https://farside.link" aria-label="Farside base URL"></label>
-        <button id="saveFarsideBase" type="button">Save Farside URL</button>
+  <section class="panel" aria-label="Sync and Fallback">
+    <h2 data-i18n="syncAndFallback">Sync &amp; Fallback</h2>
+    <label class="switch"><input id="syncEnabled" type="checkbox"> <span data-i18n="syncEnabled">Sync settings across devices (iCloud)</span></label>
+    <div id="syncConflict" class="panel" hidden>
+      <p id="syncConflictSummary" class="muted"></p>
+      <div class="row">
+        <label><input type="radio" name="syncResolve" value="cloud"> <span data-i18n="syncConflictCloudLabel">Use cloud settings</span></label>
+        <label><input type="radio" name="syncResolve" value="local" checked> <span data-i18n="syncConflictLocalLabel">Use this device</span></label>
+        <button id="syncResolveApply" type="button" class="primary btn-sm" data-i18n="syncConflictApply">Apply</button>
       </div>
     </div>
-  </details>
+    <div class="row">
+      <p id="syncStatus" class="summary" style="flex:1" aria-live="polite" data-i18n="syncStatusDefault">Loading sync status…</p>
+      <button id="syncRefresh" type="button" class="btn-sm" data-i18n="syncRefresh">Sync now</button>
+      <button id="syncRemoveCloud" type="button" class="danger btn-sm" data-i18n="syncRemoveCloud">Clear cloud</button>
+    </div>
+    <p id="syncNote" class="summary" hidden></p>
+    <hr class="divider">
+    <label class="switch"><input id="farsideFallbackEnabled" type="checkbox"> <span data-i18n="farsideFallback">Retry unreachable instances via Farside</span></label>
+    <div class="row">
+      <input id="farsideBaseUrl" type="text" placeholder="https://farside.link" aria-label="Farside base URL">
+      <button id="saveFarsideBase" type="button" class="btn-sm" data-i18n="save">Save</button>
+    </div>
+  </section>
 
-  <details>
-    <summary data-i18n="urlDebugger">URL debugger</summary>
-    <div class="details-grid">
-      <div class="details-row">
-        <input id="debugUrl" type="text" data-i18n-placeholder="testUrlPlaceholder" data-i18n-aria-label="testUrlLabel" placeholder="Paste a service or frontend URL" aria-label="URL to debug">
-        <button id="debugRedirect" data-i18n="previewRedirect">Preview redirect</button>
-        <button id="debugReverse" data-i18n="previewOriginal">Preview original</button>
+  <details class="panel">
+    <summary data-i18n="advancedTools">Advanced &amp; Backup</summary>
+    <div class="details-body">
+      <div class="row">
+        <input id="debugUrl" type="text" data-i18n-placeholder="testUrlPlaceholder" data-i18n-aria-label="testUrlLabel" placeholder="Test any service or frontend URL" aria-label="URL to debug">
+        <button id="debugRedirect" type="button" data-i18n="previewRedirect">Preview redirect</button>
+        <button id="debugReverse" type="button" data-i18n="previewOriginal">Preview original</button>
       </div>
-      <p id="debugResult" class="muted" aria-live="polite">No URL checked.</p>
-    </div>
-  </details>
-
-  <details>
-    <summary data-i18n="rulePreview">Rule preview</summary>
-    <div class="details-grid">
-      <button id="previewRules" data-i18n="showGeneratedRules">Show generated rules</button>
-      <pre id="rulesPreview" aria-live="polite">Rule preview not loaded.</pre>
-    </div>
-  </details>
-
-  <details>
-    <summary data-i18n="backup">Backup</summary>
-    <div class="details-grid">
-      <p class="muted" data-i18n="backupHint">Export your settings as JSON. Paste a backup and press Import to restore.</p>
-      <div class="details-row"><button id="export" data-i18n="export">Export</button><button id="import" data-i18n="import">Import</button></div>
+      <p id="debugResult" class="summary" aria-live="polite"></p>
+      <hr class="divider">
+      <div class="row">
+        <button id="export" type="button" data-i18n="export">Export JSON</button>
+        <button id="import" type="button" data-i18n="import">Import JSON</button>
+        <button id="refreshInstances" type="button" data-i18n="refreshInstances">Refresh instances</button>
+        <button id="checkAll" type="button" data-i18n="checkSelectedInstances">Check enabled</button>
+        <button id="rebuild" type="button" data-i18n="rebuildRules">Rebuild rules</button>
+        <button id="previewRules" type="button" data-i18n="showGeneratedRules">Show rules</button>
+        <button id="resetDefaults" type="button" class="danger" data-i18n="resetDefaults">Reset defaults</button>
+      </div>
       <textarea id="backup" spellcheck="false" data-i18n-aria-label="backupState" aria-label="Backup JSON" data-i18n-placeholder="backupPlaceholder" placeholder="Exported JSON appears here. Paste JSON and press Import to restore."></textarea>
-    </div>
-  </details>
-
-  <details>
-    <summary data-i18n="sync">Sync across devices</summary>
-    <div class="details-grid">
-      <p class="muted" data-i18n="syncHint">Mirror your settings to iCloud so the same setup is used on every device where Freedirect is installed.</p>
-      <label class="switch"><input id="syncEnabled" type="checkbox"> <span data-i18n="syncEnabled">Sync settings across devices (iCloud)</span></label>
-      <div id="syncConflict" hidden>
-        <p id="syncConflictSummary" class="muted"></p>
-        <div class="details-row">
-          <label><input type="radio" name="syncResolve" value="cloud"> <span data-i18n="syncConflictCloudLabel">Use cloud settings (replaces this device)</span></label>
-          <label><input type="radio" name="syncResolve" value="local" checked> <span data-i18n="syncConflictLocalLabel">Use this device (overwrites cloud)</span></label>
-        </div>
-        <button id="syncResolveApply" type="button" data-i18n="syncConflictApply">Apply</button>
-      </div>
-      <p id="syncStatus" class="muted" aria-live="polite" data-i18n="syncStatusDefault">Loading sync status…</p>
-      <div class="details-row">
-        <button id="syncRefresh" type="button" data-i18n="syncRefresh">Sync now</button>
-        <button id="syncRemoveCloud" type="button" class="danger" data-i18n="syncRemoveCloud">Remove cloud copy</button>
-      </div>
-      <p id="syncNote" class="muted" hidden></p>
+      <p id="diag" class="summary" aria-live="polite">Loading…</p>
+      <pre id="rulesPreview" class="hidden" aria-live="polite"></pre>
     </div>
   </details>
 </main>
+
+<dialog id="customDialog">
+  <form method="dialog" class="dialog-body">
+    <h2 id="customTitle">Custom instance</h2>
+    <label><span>Frontend</span><select id="customFrontendType"></select></label>
+    <label id="customFrontendNameRow" class="hidden"><span>New frontend name</span><input id="customFrontendName" type="text" placeholder="e.g. Libreddit"></label>
+    <label><span>Instance URL</span><input id="customInstanceUrl" type="text" placeholder="https://example.com"></label>
+    <div class="dialog-actions">
+      <button id="removeCustomFrontend" class="danger" value="remove" type="button">Remove type</button>
+      <button value="cancel">Cancel</button>
+      <button id="saveCustom" class="primary" value="save" type="button">Save</button>
+    </div>
+  </form>
+</dialog>
+
 <script src="options.js"></script>
 </body>
 </html>

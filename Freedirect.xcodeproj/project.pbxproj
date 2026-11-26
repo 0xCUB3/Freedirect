@@ -36,13 +36,11 @@
 		862606D02FE80EDC005BA1FC /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = 862606CA2FE80EDC005BA1FC /* popup.html */; };
 		862606D12FE80EDC005BA1FC /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 862606CB2FE80EDC005BA1FC /* manifest.json */; };
 		862606D22FE80EDC005BA1FC /* options.html in Resources */ = {isa = PBXBuildFile; fileRef = 862606CC2FE80EDC005BA1FC /* options.html */; };
-		862606D32FE80EDC005BA1FC /* blocked.html in Resources */ = {isa = PBXBuildFile; fileRef = 862606CD2FE80EDC005BA1FC /* blocked.html */; };
 		862606D42FE80EDC005BA1FC /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 862606C82FE80EDC005BA1FC /* background.js */; };
 		862606D52FE80EDC005BA1FC /* images in Resources */ = {isa = PBXBuildFile; fileRef = 862606C92FE80EDC005BA1FC /* images */; };
 		862606D62FE80EDC005BA1FC /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = 862606CA2FE80EDC005BA1FC /* popup.html */; };
 		862606D72FE80EDC005BA1FC /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 862606CB2FE80EDC005BA1FC /* manifest.json */; };
 		862606D82FE80EDC005BA1FC /* options.html in Resources */ = {isa = PBXBuildFile; fileRef = 862606CC2FE80EDC005BA1FC /* options.html */; };
-		862606D92FE80EDC005BA1FC /* blocked.html in Resources */ = {isa = PBXBuildFile; fileRef = 862606CD2FE80EDC005BA1FC /* blocked.html */; };
 		862606DA2FE80EDC005BA1FC /* _locales in Resources */ = {isa = PBXBuildFile; fileRef = 862606DC2FE80EDC005BA1FC /* _locales */; };
 		862606DB2FE80EDC005BA1FC /* _locales in Resources */ = {isa = PBXBuildFile; fileRef = 862606DC2FE80EDC005BA1FC /* _locales */; };
 		862606E02FE80EDC005BA1FC /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 862606E22FE80EDC005BA1FC /* Localizable.xcstrings */; };
@@ -123,7 +121,6 @@
 		862606CA2FE80EDC005BA1FC /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = popup.html; path = Resources/popup.html; sourceTree = "<group>"; };
 		862606CB2FE80EDC005BA1FC /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = Resources/manifest.json; sourceTree = "<group>"; };
 		862606CC2FE80EDC005BA1FC /* options.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = options.html; path = Resources/options.html; sourceTree = "<group>"; };
-		862606CD2FE80EDC005BA1FC /* blocked.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = blocked.html; path = Resources/blocked.html; sourceTree = "<group>"; };
 		862606DC2FE80EDC005BA1FC /* _locales */ = {isa = PBXFileReference; lastKnownFileType = folder; name = _locales; path = Resources/_locales; sourceTree = "<group>"; };
 		862606E22FE80EDC005BA1FC /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		862606E32FE80EDC005BA1FC /* Freedirect.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Freedirect.entitlements; sourceTree = "<group>"; };
@@ -270,7 +267,6 @@
 				862606F02FE80EDC005BA1FC /* instances.json */,
 				862606CC2FE80EDC005BA1FC /* options.html */,
 				862606EB2FE80EDC005BA1FC /* options.js */,
-				862606CD2FE80EDC005BA1FC /* blocked.html */,
 				862606DC2FE80EDC005BA1FC /* _locales */,
 			);
 			name = Resources;
@@ -427,7 +423,6 @@
 			files = (
 				862606D72FE80EDC005BA1FC /* manifest.json in Resources */,
 				862606EF2FE80EDC005BA1FC /* instances.json in Resources */,
-				862606D92FE80EDC005BA1FC /* blocked.html in Resources */,
 				862606D52FE80EDC005BA1FC /* images in Resources */,
 				862606D82FE80EDC005BA1FC /* options.html in Resources */,
 				862606ED2FE80EDC005BA1FC /* options.js in Resources */,
@@ -443,7 +438,6 @@
 			files = (
 				862606D12FE80EDC005BA1FC /* manifest.json in Resources */,
 				862606EE2FE80EDC005BA1FC /* instances.json in Resources */,
-				862606D32FE80EDC005BA1FC /* blocked.html in Resources */,
 				862606CF2FE80EDC005BA1FC /* images in Resources */,
 				862606D22FE80EDC005BA1FC /* options.html in Resources */,
 				862606EC2FE80EDC005BA1FC /* options.js in Resources */,

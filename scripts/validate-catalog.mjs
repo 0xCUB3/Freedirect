@@ -65,7 +65,8 @@ const browser = {
   i18n: { getMessage(key) { return key } }
 }
 
-const context = vm.createContext({ browser, chrome: browser, console, URL, Date, RegExp, performance, setTimeout, clearTimeout, AbortController, fetch: async () => ({ ok: true, status: 200, type: 'basic' }) })
+let fetchImpl = async () => ({ ok: true, status: 200, type: 'basic', async text() { return '<html><head><title>Healthy Instance</title></head><body>Welcome</body></html>' } })
+const context = vm.createContext({ browser, chrome: browser, console, URL, Date, RegExp, performance, setTimeout, clearTimeout, AbortController, fetch: (...args) => fetchImpl(...args) })
 vm.runInContext(readFileSync('Shared (Extension)/Resources/background.js', 'utf8'), context, { filename: 'background.js' })
 dnrRemoveChunkSize = vm.runInContext('DNR_REMOVE_CHUNK_SIZE', context)
 const catalog = vm.runInContext('SERVICE_CATALOG', context)
@@ -199,11 +200,11 @@ if (!firstSafariRules.length || firstSafariRules.join(',') !== secondSafariRules
 }
 
 localStorage.freedirectState = vm.runInContext('defaultState()', context)
-localStorage.freedirectState.services.reddit.instance = 'https://redlib.net'
+localStorage.freedirectState.services.reddit.instance = 'https://redlib.reallyaweso.me'
 await vm.runInContext('rebuildRulesNow()', context)
-const staleRedditRule = dynamicRules.find(rule => rule.action?.redirect?.regexSubstitution?.startsWith('https://redlib.net'))
+const staleRedditRule = dynamicRules.find(rule => rule.action?.redirect?.regexSubstitution?.startsWith('https://redlib.reallyaweso.me'))
 if (!staleRedditRule) {
-  errors.push('could not seed a redlib.net rule for Safari retry validation')
+  errors.push('could not seed a redlib.reallyaweso.me rule for Safari retry validation')
 } else {
   localStorage.freedirectState.services.reddit.instance = 'https://safereddit.com'
   dynamicRuleFailures.set(staleRedditRule.id, 1)
@@ -230,8 +231,8 @@ if (localStorage.freedirectState.services.reddit.instance !== 'https://safereddi
 
 let contentStorageListener = null
 const rewrittenAnchor = {
-  href: 'https://redlib.net/r/privacy',
-  dataset: { freedirectChecked: 'https://www.reddit.com/r/privacy' },
+  href: 'https://www.reddit.com/r/privacy',
+  dataset: {},
   rel: '',
   removeAttribute() {}
 }
@@ -262,8 +263,17 @@ const contentContext = vm.createContext({
   clearTimeout() {}
 })
 vm.runInContext(readFileSync('Shared (Extension)/Resources/content-script.js', 'utf8'), contentContext, { filename: 'content-script.js' })
-contentStorageListener?.({ freedirectState: { newValue: {} } }, 'local')
-if (rewrittenAnchor.href !== 'https://www.reddit.com/r/privacy' || 'freedirectChecked' in rewrittenAnchor.dataset) {
+vm.runInContext("rewriteAnchorHref(document.querySelectorAll()[0], 'https://www.reddit.com/r/privacy', 'https://safereddit.com/r/privacy')", contentContext)
+await vm.runInContext('rewriteRedirectableLinks()', contentContext)
+if (rewrittenAnchor.dataset.freedirectOriginal !== 'https://www.reddit.com/r/privacy') {
+  errors.push('re-scanning a rewritten link clobbered its original URL')
+}
+contentStorageListener?.({ freedirectState: { oldValue: { globalEnabled: true, services: { reddit: { enabled: true, frontend: 'redlib', instance: 'https://safereddit.com' } }, diagnostics: { lastRuleCount: 1 } }, newValue: { globalEnabled: true, services: { reddit: { enabled: true, frontend: 'redlib', instance: 'https://safereddit.com' } }, diagnostics: { lastRuleCount: 2 } } } }, 'local')
+if (rewrittenAnchor.href !== 'https://safereddit.com/r/privacy') {
+  errors.push('diagnostics-only state change unnecessarily reset a rewritten link')
+}
+contentStorageListener?.({ freedirectState: { newValue: { globalEnabled: false } } }, 'local')
+if (rewrittenAnchor.href !== 'https://www.reddit.com/r/privacy' || 'freedirectOriginal' in rewrittenAnchor.dataset) {
   errors.push('state change did not invalidate a rewritten Reddit link')
 }
 
@@ -400,7 +410,7 @@ const twitterFrontend = await diagnose('https://xcancel.com/foo')
 if (twitterFrontend.reason !== 'external-redirect' || !twitterFrontend.reverseUrl) {
   errors.push(`disabled twitter frontend was ${twitterFrontend.reason} without reverseUrl`)
 }
-const redditFrontend = await diagnose('https://redlib.net/r/privacy/')
+const redditFrontend = await diagnose('https://safereddit.com/r/privacy/')
 if (redditFrontend.reason !== 'external-redirect' || !redditFrontend.reverseUrl) {
   errors.push(`disabled reddit frontend was ${redditFrontend.reason} without reverseUrl`)
 }
@@ -410,6 +420,141 @@ const bypassIsExact = vm.runInContext(`(() => {
   return regex.test('https://www.youtube.com/watch?v=one') && !regex.test('https://www.youtube.com/watch?v=two')
 })()`, context)
 if (!bypassIsExact) errors.push('URL bypass matched a different query on the same path')
+
+console.log('catalog validation: testing Google Maps -> Apple Maps, mobile hosts, exclusions, and health checks')
+const appleMapsCases = [
+  [
+    'https://www.google.com/maps/dir//1600+Pennsylvania+Ave+NW,+Washington,+DC+20500/@38.8976763,-77.0365298,17z/data=!4m8!4m7',
+    'https://maps.apple.com/?daddr=1600+Pennsylvania+Ave+NW,+Washington,+DC+20500&sll=38.8976763,-77.0365298'
+  ],
+  [
+    'https://www.google.com/maps/dir//1600+Pennsylvania+Ave+NW/data=!4m8!4m7!1m0!1m5!1m1!1s0x0!2m2!1d-77.0365298!2d38.8976763',
+    'https://maps.apple.com/?daddr=1600+Pennsylvania+Ave+NW&sll=38.8976763,-77.0365298'
+  ],
+  [
+    'https://www.google.com/maps/dir/Boston,+MA/New+York,+NY/@41.5,-72.5,8z',
+    'https://maps.apple.com/?saddr=Boston,+MA&daddr=New+York,+NY&sll=41.5,-72.5'
+  ],
+  [
+    'https://www.google.com/maps/dir//White+House',
+    'https://maps.apple.com/?daddr=White+House'
+  ],
+  [
+    'https://www.google.com/maps/dir/?api=1&origin=Boston&destination=White+House',
+    'https://maps.apple.com/?saddr=Boston&daddr=White+House'
+  ],
+  [
+    'https://www.google.com/maps/place/White+House/@38.8976763,-77.0365298,17z/data=!4m6!3m5',
+    'https://maps.apple.com/?q=White+House&ll=38.8976763,-77.0365298'
+  ],
+  [
+    'https://www.google.com/maps/place/White+House/data=!3m1!4b1!4m6!3m5!1s0x0!8m2!3d38.8976763!4d-77.0365298',
+    'https://maps.apple.com/?q=White+House&ll=38.8976763,-77.0365298'
+  ],
+  [
+    'https://www.google.co.uk/maps/place/Big+Ben/data=!4m6',
+    'https://maps.apple.com/?q=Big+Ben'
+  ],
+  [
+    'https://www.google.com/maps/search/?api=1&query=coffee+near+me',
+    'https://maps.apple.com/?q=coffee+near+me'
+  ],
+  [
+    'https://www.google.com/maps?hl=en&oq=wrong&q=White+House',
+    'https://maps.apple.com/?q=White+House'
+  ]
+]
+for (const [source, expected] of appleMapsCases) {
+  const redirect = vm.runInContext(`(() => {
+    const state = defaultState()
+    state.services.search.enabled = true
+    state.services.maps.enabled = true
+    state.services.maps.frontend = 'appleMaps'
+    state.services.maps.instance = 'https://maps.apple.com'
+    return applyTemplateRedirect(${JSON.stringify(source)}, state)
+  })()`, context)
+  if (redirect !== expected) errors.push(`maps/appleMaps: ${source} redirected to ${redirect}, expected ${expected}`)
+}
+
+const mobileAndQueryCases = [
+  ['wikipedia', 'https://en.m.wikipedia.org/wiki/Privacy', 'https://wikiless.org/wiki/Privacy'],
+  ['reddit', 'https://m.reddit.com/r/privacy/', 'https://safereddit.com/r/privacy/'],
+  ['twitter', 'https://mobile.x.com/example/status/1', 'https://nitter.net/example/status/1'],
+  ['tiktok', 'https://m.tiktok.com/@u/video/1', 'https://tok.habedieeh.re/@u/video/1'],
+  ['imdb', 'https://m.imdb.com/title/tt0000001/', 'https://lmdb.hostux.net/title/tt0000001/'],
+  ['youtube', 'https://youtu.be/dQw4w9WgXcQ?t=42', 'https://inv.thepixora.com/watch?v=dQw4w9WgXcQ&t=42&local=false']
+]
+for (const [serviceId, source, expected] of mobileAndQueryCases) {
+  const redirect = vm.runInContext(`(() => {
+    const state = defaultState()
+    state.services[${JSON.stringify(serviceId)}].enabled = true
+    return applyTemplateRedirect(${JSON.stringify(source)}, state)
+  })()`, context)
+  if (redirect !== expected) errors.push(`${serviceId}: ${source} redirected to ${redirect}, expected ${expected}`)
+}
+
+const reversedYoutube = vm.runInContext("reverseUrl('https://inv.thepixora.com/watch?v=dQw4w9WgXcQ&t=42&local=false', defaultState())", context)
+if (reversedYoutube !== 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=42') {
+  errors.push(`youtube reverse kept local=false: ${reversedYoutube}`)
+}
+
+const migratedDefaults = vm.runInContext(`(() => {
+  const raw = defaultState()
+  raw.services.reddit.instance = 'https://redlib.net'
+  raw.services.youtube.instance = 'https://inv.nadeko.net'
+  return migrateState(raw)
+})()`, context)
+if (migratedDefaults.services.reddit.instance !== 'https://safereddit.com') {
+  errors.push(`retired redlib.net was not migrated: ${migratedDefaults.services.reddit.instance}`)
+}
+if (migratedDefaults.services.youtube.instance !== 'https://inv.nadeko.net') {
+  errors.push(`working inv.nadeko.net was unexpectedly overwritten: ${migratedDefaults.services.youtube.instance}`)
+}
+
+const exclusionCheck = vm.runInContext(`(() => {
+  const state = defaultState()
+  state.exclusions = ['instagram.com/specificpath']
+  const excludedExact = diagnoseUrl('https://www.instagram.com/specificpath', state)
+  const excludedSub = diagnoseUrl('https://instagram.com/specificpath/reels?x=1', state)
+  const similarNotExcluded = diagnoseUrl('https://www.instagram.com/specificpath2', state)
+  const otherNotExcluded = diagnoseUrl('https://www.instagram.com/brunomars', state)
+  const rules = makeRules(state)
+  return {
+    excludedExact,
+    excludedSub,
+    similarNotExcluded,
+    otherNotExcluded,
+    allowRuleCount: rules.filter(r => r.action.type === 'allow').length
+  }
+})()`, context)
+if (exclusionCheck.excludedExact.reason !== 'excluded' || exclusionCheck.excludedExact.redirectUrl) {
+  errors.push('exact exclusion did not skip redirect')
+}
+if (exclusionCheck.excludedSub.reason !== 'excluded' || exclusionCheck.excludedSub.redirectUrl) {
+  errors.push('subpath exclusion did not skip redirect')
+}
+if (exclusionCheck.similarNotExcluded.redirectUrl !== 'https://imginn.com/specificpath2') {
+  errors.push('exclusion over-matched sibling path prefix')
+}
+if (exclusionCheck.otherNotExcluded.redirectUrl !== 'https://imginn.com/brunomars') {
+  errors.push('exclusion blocked unrelated Instagram path')
+}
+if (exclusionCheck.allowRuleCount < 2) {
+  errors.push(`expected allow DNR rules for exclusion, got ${exclusionCheck.allowRuleCount}`)
+}
+
+fetchImpl = async url => {
+  if (url === 'https://safereddit.com') return { ok: false, status: 404, type: 'basic', async text() { return '404 Not Found' } }
+  if (url === 'https://redlib.reallyaweso.me') return { ok: true, status: 200, type: 'basic', async text() { return '<html><title>Resource not found</title><body>Resource not found</body></html>' } }
+  return { ok: true, status: 200, type: 'basic', async text() { return '<html><title>Redlib</title><body>Frontpage</body></html>' } }
+}
+const health404 = await vm.runInContext("fetchWithTimeout('https://safereddit.com', 2000, { checkBody: true })", context)
+const healthSoft404 = await vm.runInContext("fetchWithTimeout('https://redlib.reallyaweso.me', 2000, { checkBody: true })", context)
+const healthGood = await vm.runInContext("fetchWithTimeout('https://redlib.hbubli.cc', 2000, { checkBody: true })", context)
+if (health404.ok) errors.push('HTTP 404 instance was marked healthy')
+if (healthSoft404.ok) errors.push('soft 404 "Resource not found" instance was marked healthy')
+if (!healthGood.ok) errors.push('healthy instance was rejected')
+
 if (errors.length) {
   console.error(errors.map(error => `catalog validation: ${error}`).join('\n'))
   process.exit(1)

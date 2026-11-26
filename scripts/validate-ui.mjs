@@ -102,6 +102,22 @@ await new Promise(resolve => setTimeout(resolve, 20))
 assert.equal(optionsMessages.some(message => message.type === 'diagnoseUrl' && message.url === 'https://redlib.net/r/privacy/'), true, 'debugger preview must diagnose the pasted URL')
 assert.equal(optionsDom.elements.debugResult.textContent, 'debugExternalRedirect', 'debugger must explain a competing redirector')
 
+optionsResponses.diagnoseUrl = {
+  diagnosis: {
+    reason: 'excluded',
+    serviceName: 'Instagram',
+    url: 'https://www.instagram.com/specificpath'
+  }
+}
+optionsDom.elements.debugUrl.value = 'https://www.instagram.com/specificpath'
+await optionsDom.handlers.get('debugRedirect:click')()
+await new Promise(resolve => setTimeout(resolve, 20))
+assert.equal(optionsDom.elements.debugResult.textContent, 'debugExcluded', 'debugger must report excluded URLs')
+
+optionsDom.elements.exclusionPattern.value = 'instagram.com/specificpath'
+await optionsDom.handlers.get('addExclusion:click')()
+assert.equal(optionsMessages.some(message => message.type === 'addExclusion' && message.pattern === 'instagram.com/specificpath'), true, 'adding exclusion must send addExclusion message')
+
 const popupIds = [...readFileSync('Shared (Extension)/Resources/popup.html', 'utf8').matchAll(/\bid="([^"]+)"/g)].map(match => match[1])
 const popupDom = makeDocument(popupIds)
 const popupMessages = []
@@ -134,5 +150,24 @@ assert.equal(popupExternalDom.elements.pageMatch.textContent, 'popupNotFreedirec
 assert.equal(popupExternalDom.elements.status.textContent, 'popupExternalRedirectHint', 'popup must blame another extension or userscript')
 assert.equal(popupExternalDom.elements.pageTarget.textContent, 'x.com/foo', 'popup must still show the original URL')
 assert.equal(popupExternalDom.elements.primaryAction.textContent, 'popupOpenOriginal', 'popup must keep Open original')
+
+const popupExcludedDom = makeDocument(popupIds)
+const popupExcludedMessages = []
+const popupExcludedContext = runtimeContext(popupExcludedDom.document, popupExcludedMessages, {
+  getState: { state: { globalEnabled: true } },
+  diagnoseCurrent: {
+    diagnosis: {
+      reason: 'excluded',
+      url: 'https://www.instagram.com/specificpath',
+      serviceName: 'Instagram'
+    }
+  },
+  farsideCurrent: {}
+})
+vm.runInContext(readFileSync('Shared (Extension)/Resources/popup.js', 'utf8'), popupExcludedContext, { filename: 'popup.js' })
+await new Promise(resolve => setTimeout(resolve, 20))
+assert.equal(popupExcludedDom.elements.pageMatch.textContent, 'popupExcluded', 'popup must indicate excluded URLs')
+await popupExcludedDom.handlers.get('excludeAction:click')()
+assert.equal(popupExcludedMessages.some(m => m.type === 'removeExclusion' && m.pattern === 'instagram.com/specificpath'), true, 'popup exclude button must remove exclusion when already excluded')
 
 console.log('ui behavior ok')

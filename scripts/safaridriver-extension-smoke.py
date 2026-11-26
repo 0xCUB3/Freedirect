@@ -28,7 +28,7 @@ SERVICE_CASES = json.loads(SERVICE_TEST_CASES.read_text())
 DEFAULT_ENABLED_SERVICES = ["youtube", "reddit", "twitter", "instagram", "search"]
 DEFAULT_EXPECTED_HOSTS = {
     "youtube": "inv.thepixora.com",
-    "reddit": "redlib.net",
+    "reddit": "safereddit.com",
     "twitter": "nitter.net",
     "instagram": "imginn.com",
     "search": "search.sapti.me",
